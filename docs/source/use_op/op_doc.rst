@@ -405,7 +405,7 @@ query接口返回格式
         }
     }
 
-index_params 参数指定索引计算时的参数, 不同索引支持的参数不同, 如下示例:
+index_params 参数指定索引计算时的参数, 不同索引支持的参数不同, 如下示例(新表空间的向量索引优先推荐 IVFRABITQ):
 
 - metric_type: 计算类型, 支持InnerProduct和L2, 默认L2。
 
@@ -413,9 +413,21 @@ index_params 参数指定索引计算时的参数, 不同索引支持的参数�
 
 - recall_num: 精排召回数量, 默认等于查询参数中limit的值, 设置从索引中查询到结果之后利用原始向量重新计算距离重新排序。
 
-- parallel_on_queries: 默认1,  搜索间并行; 0代表桶间并行。
+- qb: 查询向量量化比特数(IVFRABITQ使用), 取值范围[0, 8], 默认4, 0表示查询向量不量化。
 
+- parallel_on_queries: 默认1,  搜索间并行; 0代表桶间并行。
 - efSearch: 图遍历的距离。
+
+IVFRABITQ(推荐优先使用)
+::
+
+    "index_params": {
+        "parallel_on_queries": 1,
+        "recall_num": 100,
+        "nprobe": 80,
+        "qb": 4,
+        "metric_type": "L2"
+    }
 
 IVFPQ
 ::
