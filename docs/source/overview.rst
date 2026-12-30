@@ -56,7 +56,7 @@ PartitionServer(PS): 基于raft复制的文档分片; Gamma向量搜索引擎,�
 
 4、支持数值字段范围过滤与string字段标签过滤，支持向量和标量混合检索。
 
-5、支持IVFPQ、HNSW、二进制等索引方式。
+5、支持IVFRABITQ、IVFPQ、HNSW、二进制等索引方式, 新场景优先推荐IVFRABITQ。
 
 6、支持Python SDK本地快速开发验证。
 
